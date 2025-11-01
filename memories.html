@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ذكرياتنا</title>
+  <!-- ربط ملف CSS الخارجي -->
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { margin: 0; padding: 0; font-family: 'Amiri', serif; text-align: center; background: #ffdde1; color: #fff; overflow-x: hidden; }
+    h1 { margin: 20px 0; font-size: 1.8em; }
+    .video-frame { margin: 20px auto; width: 90%; border: 2px solid #fff; border-radius: 10px; overflow: hidden; }
+    .video-frame iframe { width: 100%; height: 200px; }
+    .slider { position: relative; width: 90%; margin: 20px auto; overflow: hidden; border-radius: 12px; }
+    .slides { display: flex; transition: transform 0.5s ease-in-out; }
+    .slides img { width: 100%; flex-shrink: 0; border-radius: 10px; margin: 3px; }
+    .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: #fff; border: none; padding: 8px; cursor: pointer; }
+    .prev { left: 5px; } .next { right: 5px; }
+    .next-page { display: inline-block; margin: 20px auto; padding: 12px 25px; background: #ff4d6d; color: #fff; border-radius: 8px; text-decoration: none; font-size: 1.2em; }
+    .next-page:hover { background: #e63950; }
+    .heart { position: absolute; bottom: -50px; font-size: 2rem; animation: floatUp linear infinite; opacity: 0.7; }
+    @keyframes floatUp { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-110vh); opacity: 0; } }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <h1>ذكرياتنا</h1>
+
+    <div class="video-frame">
+      <iframe src="https://www.youtube.com/embed/fGFB29lQ-Vs?autoplay=1&loop=1&playlist=fGFB29lQ-Vs"
+        frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+
+    <div class="slider">
+      <div class="slides">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800" alt="صورة 1">
+        <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=800" alt="صورة 2">
+        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=800" alt="صورة 3">
+      </div>
+      <button class="nav-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+      <button class="nav-btn next" onclick="moveSlide(1)">&#10095;</button>
+    </div>
+
+    <a href="forever.html" class="next-page">إلى آخر صفحة ➝</a>
+  </div>
+
+  <script>
+    // السلايدر
+    let currentIndex = 0;
+    const slides = document.querySelector('.slides');
+    const totalSlides = document.querySelectorAll('.slides img').length;
+
+    function moveSlide(direction) {
+      currentIndex = (currentIndex + direction + totalSlides) % totalSlides;
+      slides.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+
+    // قلوب الخلفية
+    const emojis = ["💖","🎀","💝","💕","💓"];
+    for(let i=0; i<20; i++){
+      let heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+      heart.style.left = Math.random()*100 + "vw";
+      heart.style.animationDuration = (5 + Math.random()*10) + "s";
+      heart.style.fontSize = (20 + Math.random()*30) + "px";
+      document.body.appendChild(heart);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>بوابة الحب</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- ربط ملف CSS الخارجي -->
+  <link rel="stylesheet" href="style.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap');
+    body.loaded { opacity: 1; transition: opacity 1s; }
+    h1 { font-size: 2.5em; margin-bottom: 20px; }
+    input { padding: 10px; border-radius: 8px; border: none; margin: 10px; font-size: 1.2em; text-align: center; }
+    button { padding: 10px 20px; background: #ff4d6d; border: none; border-radius: 8px; color: #fff; font-size: 1.2em; cursor: pointer; transition: transform 0.3s; }
+    button:hover { transform: scale(1.1); background: #e63950; }
+    .float { position: absolute; bottom: -50px; font-size: 2rem; animation: floatUp linear infinite; opacity: 0.7; }
+    @keyframes floatUp { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-110vh); opacity: 0; } }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <h1>✨ ادخل كلمة السر ✨</h1>
+    <input type="password" id="pass" placeholder="كلمة السر">
+    <button onclick="checkPass()">دخول</button>
+  </div>
+
+  <script>
+    window.onload = () => document.body.classList.add("loaded");
+    function checkPass() {
+      const pass = document.getElementById("pass").value;
+      if(pass === "love2025"){  
+        document.body.classList.remove("loaded");
+        setTimeout(()=>{ window.location.href = "letter.html"; },800);
+      } else {
+        alert("كلمة السر غلط ❌");
+      }
+    }
+    const emojis = ["💖","🦋","💕","🌸","✨"];
+    for(let i=0; i<25; i++){
+      let el = document.createElement("div");
+      el.className = "float";
+      el.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+      el.style.left = Math.random()*100 + "vw";
+      el.style.animationDuration = (5 + Math.random()*10) + "s";
+      el.style.fontSize = (20 + Math.random()*30) + "px";
+      document.body.appendChild(el);
+    }
+  </script>
+</body>
+</html>
